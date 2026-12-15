@@ -16,12 +16,27 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  runtime:
+    name: Resolve runtime version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.manifest.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - id: manifest
+        run: |
+          version=$(sed -nE "s/^runtime-version: '(.+)'$/\1/p" me.jezh.ClaudeDesktop.yaml)
+          [ -n "$version" ] || { echo "no runtime-version in manifest"; exit 1; }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
   flatpak:
     name: Build x86_64
+    needs: runtime
     runs-on: ubuntu-latest
     container:
-      # Ships flatpak-builder + the org.freedesktop 24.08 runtime/SDK.
-      image: ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-24.08
+      # Ships flatpak-builder + the matching org.freedesktop runtime/SDK.
+      image: ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-${{ needs.runtime.outputs.version }}
       options: --privileged
     steps:
       - uses: actions/checkout@v7

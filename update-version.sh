@@ -73,4 +73,16 @@ if ! grep -qF "/$OVMF_DEB" "$MANIFEST"; then
   ' "$MANIFEST" > "$MANIFEST.tmp" && mv "$MANIFEST.tmp" "$MANIFEST"
 fi
 
-echo "Updated $MANIFEST and $METAINFO (claude-desktop $VER, OVMF $OVMF_VER). Review 'git diff', then ./build.sh."
+GHCR_TOKEN=$(curl -fsSL "https://ghcr.io/token?scope=repository:flathub-infra/flatpak-github-actions:pull" | jq -r .token)
+RT_VER=$(comm -12 \
+  <(git ls-remote --heads https://github.com/flathub/org.electronjs.Electron2.BaseApp 'branch/*' \
+      | sed -nE 's#.*refs/heads/branch/([0-9]{2}\.[0-9]{2})$#\1#p' | sort) \
+  <(curl -fsSL -H "Authorization: Bearer $GHCR_TOKEN" \
+      "https://ghcr.io/v2/flathub-infra/flatpak-github-actions/tags/list?n=1000" \
+      | jq -r '.tags[]' | sed -nE 's#^freedesktop-([0-9]{2}\.[0-9]{2})$#\1#p' | sort) \
+  | sort -V | tail -n1)
+[ -n "$RT_VER" ] || { echo "could not resolve freedesktop runtime version"; exit 1; }
+echo "Runtime: $RT_VER"
+sed -i -E "s/^(runtime-version|base-version): '[0-9.]+'/\1: '${RT_VER}'/" "$MANIFEST"
+
+echo "Updated $MANIFEST and $METAINFO (claude-desktop $VER, OVMF $OVMF_VER, runtime $RT_VER). Review 'git diff', then ./build.sh."
