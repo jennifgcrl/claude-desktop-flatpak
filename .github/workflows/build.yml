@@ -41,6 +41,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Copy preinstalled runtimes out of the image layer so they can be updated
+        run: |
+          cp -a /var/lib/flatpak /var/lib/flatpak.rw
+          rm -rf /var/lib/flatpak
+          mv /var/lib/flatpak.rw /var/lib/flatpak
+
       - name: Build
         uses: flatpak/flatpak-github-actions/flatpak-builder@v6
         with:
