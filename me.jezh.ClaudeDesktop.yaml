@@ -120,10 +120,10 @@ modules:
       - install -Dm644 data/usr/share/OVMF/OVMF_VARS_4M.fd /app/share/OVMF/OVMF_VARS_4M.fd
     sources:
       - type: file
-        url: http://ftp.debian.org/debian/pool/main/e/edk2/ovmf-generic_2026.08+ds-3_all.deb
-        sha256: 0ee404cbf543ce0077c159a946fa8012b779b94a8c158678dc94f290fbd67eea
+        url: http://ftp.debian.org/debian/pool/main/e/edk2/ovmf-generic_2026.11+ds-1_all.deb
+        sha256: 8b00822d65102b902e0473dbe6e2902c774233f49fb860c19336a9639ee606b9
         mirror-urls:
-          - https://snapshot.debian.org/file/c729f628baddcb9112b0c33ff9b7912a192e8ea3
+          - https://snapshot.debian.org/file/9d60f658aa190864a363e0ff70e71692a0bcbce3
         dest-filename: ovmf-generic.deb
 
   # --- Claude Desktop itself -----------------------------------------------
@@ -190,13 +190,13 @@ modules:
     sources:
       - type: file
         only-arches: [x86_64]
-        url: https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_19.28495.1_amd64.deb
-        sha256: ee0369ee509df6869a6181ea3cf25d0815a8fb802899ab5951b262e468f5b011
+        url: https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_19.39161.1_amd64.deb
+        sha256: fc80a4bbbdc1ad98290f1969619321b54faf19d309dbd1ec4996f17d528f464c
         dest-filename: claude-desktop.deb
       - type: file
         only-arches: [aarch64]
-        url: https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_19.28495.1_arm64.deb
-        sha256: a86f623df99609d518b9bb9faa5b306c3af6e7f6aaf6708650a7d3ce5b52224b
+        url: https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_19.39161.1_arm64.deb
+        sha256: 44502ea206a4413e3e0c6d0ebeb39ef965d5c13b424e39b287615bded08ef956
         dest-filename: claude-desktop.deb
       - type: file
         path: claude-desktop.sh
